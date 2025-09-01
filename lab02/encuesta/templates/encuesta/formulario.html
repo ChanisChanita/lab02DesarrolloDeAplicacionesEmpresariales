@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>{{ titulo }}</title></head>
+<body>
+  <h2>{{ titulo }}</h2>
+  <form action="{% url 'encuesta:enviar' %}" method="post">
+    {% csrf_token %}
+
+    Nombre:
+    <input type="text" name="nombre" maxlength="50"><br><br>
+
+    Contraseña:
+    <input type="password" name="password"><br><br>
+
+    Educación:
+    <select name="educacion">
+      <option value="sin-estudios">Sin estudios</option>
+      <option value="educacion-obligatoria" selected="selected">Educación Obligatoria</option>
+      <option value="formacion-profesional">Formación profesional</option>
+      <option value="universidad">Universidad</option>
+    </select><br><br>
+
+    Nacionalidad:<br>
+    <input type="radio" name="nacionalidad" value="hispana"> Hispana
+    <input type="radio" name="nacionalidad" value="otra"> Otra <br><br>
+
+    Idiomas:<br>
+    <input type="checkbox" name="idiomas" value="español" checked="checked"> Español
+    <input type="checkbox" name="idiomas" value="inglés"> Inglés
+    <input type="checkbox" name="idiomas" value="francés"> Francés
+    <input type="checkbox" name="idiomas" value="alemán"> Alemán <br><br>
+
+    Email:
+    <input type="text" name="email"><br><br>
+
+    Sitio Web:
+    <input type="text" name="sitioweb"><br><br>
+
+    <input type="submit" value="Enviar">
+  </form>
+
+  <hr>
+  <p>
+    Navegación: 
+    <a href="{% url 'encuesta:operacion' %}">Calculadora</a> |
+    <a href="{% url 'encuesta:cilindro' %}">Volumen de Cilindro</a>
+  </p>
+</body>
+</html>

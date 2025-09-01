@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Volumen de cilindro</title>
+<style>
+  :root{ --rose:#ff7ab6; --magenta:#b26bff; --bg:#fff7fb; --card:#ffffff; --text:#2a2139; --muted:#6b5c7a; }
+  body{ margin:0; font-family: ui-sans-serif, system-ui; color:var(--text); background:var(--bg); }
+  .wrap{ min-height:100dvh; display:grid; place-items:center; padding:32px;}
+  .card{ width:min(560px,92vw); background:var(--card); border-radius:20px; padding:28px; box-shadow:0 10px 30px rgba(178,107,255,.18),0 4px 14px rgba(255,122,182,.18);}
+  h2{ margin:0 0 10px 0 }
+  p.note{ margin:0 0 18px 0; color:var(--muted); }
+  .field{ margin: 12px 0 16px; }
+  label{ display:block; font-size:14px; color:var(--muted); margin-bottom:6px; }
+  input[type="number"]{ width:100%; padding:12px 14px; border-radius:12px; border:1px solid #e9d9ff; background:#fcfaff; outline:none; font-size:16px; }
+  input[type="number"]:focus{ border-color:#d2baff; box-shadow:0 0 0 4px rgba(210,186,255,.25); }
+  .btn{ padding:12px 18px; border:none; border-radius:999px; font-weight:700; background:linear-gradient(135deg,var(--rose),var(--magenta)); color:#fff; cursor:pointer; box-shadow:0 8px 20px rgba(178,107,255,.45),0 2px 8px rgba(255,122,182,.35); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <form class="card" action="{% url 'encuesta:resultado_cilindro' %}" method="post">
+      {% csrf_token %}
+      <h2>🌸 Cálculo del volumen de un cilindro</h2>
+      <p class="note">Ingresa el diámetro y la altura en metros (se permiten decimales).</p>
+
+      <div class="field">
+        <label for="diametro">Diámetro (m)</label>
+        <input id="diametro" name="diametro" type="number" step="any" required>
+      </div>
+
+      <div class="field">
+        <label for="altura">Altura (m)</label>
+        <input id="altura" name="altura" type="number" step="any" required>
+      </div>
+
+      <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+        <button class="btn" type="submit">Calcular 🌟</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

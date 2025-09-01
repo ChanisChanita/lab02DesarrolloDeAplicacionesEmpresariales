@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>Resultado cilindro</title>
+<style>
+  :root{ --rose:#ff7ab6; --magenta:#b26bff; --bg:#fff7fb; --card:#fff; --text:#2a2139;}
+  body{ margin:0; font-family: ui-sans-serif, system-ui; color:var(--text); background:var(--bg); }
+  .wrap{ min-height:100dvh; display:grid; place-items:center; padding:32px; }
+  .card{ width:min(560px,92vw); background:var(--card); border-radius:20px; padding:26px; box-shadow:0 10px 30px rgba(178,107,255,.18),0 4px 14px rgba(255,122,182,.18);}
+  .btn{ display:inline-block; margin-top:12px; padding:10px 16px; border-radius:999px; color:#fff; background:linear-gradient(135deg,var(--rose),var(--magenta)); text-decoration:none; font-weight:700;}
+  .kv{ margin:.25rem 0;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h2>🌺 Resultado</h2>
+      <p class="kv">Diámetro: <strong>{{ diametro }}</strong> m</p>
+      <p class="kv">Altura: <strong>{{ altura }}</strong> m</p>
+      <p class="kv"><strong>Volumen:</strong> {{ volumen|floatformat:2 }} m³</p>
+      <a class="btn" href="{% url 'encuesta:cilindro' %}">Volver</a>
+    </div>
+  </div>
+</body>
+</html>
